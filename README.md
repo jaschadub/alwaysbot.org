@@ -20,4 +20,4 @@ python3 -m http.server 8000   # then open http://localhost:8000
 The pictures come from `docs/images/` in the AlwaysBot repository; copy
 them over again when they change there.
 
-Copyright 2026 [Jascha Wanger](https://jascha.me). Apache-2.0
+Copyright 2026 [Jascha Wanger](https://jascha.me) and AlwaysBot contributors. Apache-2.0
