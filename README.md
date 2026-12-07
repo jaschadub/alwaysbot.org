@@ -4,8 +4,11 @@ The website at [alwaysbot.org](https://alwaysbot.org/). The app itself and
 its documentation (served at [docs.alwaysbot.org](https://docs.alwaysbot.org/))
 live in [jaschadub/AlwaysBot](https://github.com/jaschadub/AlwaysBot).
 
-A single static page: `index.html`, `style.css` and `images/`. No build
-step, no scripts, no web fonts, no trackers. GitHub Pages serves it from
+A single static page: `index.html`, `style.css`, a small `site.js` (the
+light, dark and system theme chooser and the back-to-top button), `images/`
+and `fonts/` (Bricolage Grotesque and JetBrains Mono, both under the SIL
+Open Font License, served from this site). No build step, no third-party
+requests, no trackers. GitHub Pages serves it from
 the root of `main`; `CNAME` holds the custom domain.
 
 Preview it locally:

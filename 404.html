@@ -6,15 +6,21 @@
   <title>Not found · AlwaysBot</title>
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="section">
-    <div class="wrap hero__bot">
-      <div class="bubble">Hmm, I can't find that page.</div>
-      <div class="face"><div class="eyes"><span class="eye"></span><span class="eye"></span></div><span class="mouth"></span></div>
-      <div class="name"><b>Pixel</b> · confused</div>
-      <div class="cta"><a class="btn btn--main" href="/">Back to alwaysbot.org</a><a class="btn" href="https://docs.alwaysbot.org/">Read the docs</a></div>
+  <main class="lost">
+    <div class="hero__bot">
+      <div class="screen screen--lost"><div class="screen__eyes"><i></i><i></i></div><div class="screen__mouth"></div></div>
+      <div class="tag"><b>Pixel</b> · confused</div>
+    </div>
+    <h1>Hmm. That page isn't here.</h1>
+    <div class="actions">
+      <a class="btn btn--go" href="/">Back to alwaysbot.org</a>
+      <a class="btn" href="https://docs.alwaysbot.org/">Read the docs</a>
     </div>
   </main>
 </body>

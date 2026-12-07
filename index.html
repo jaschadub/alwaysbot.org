@@ -6,228 +6,260 @@
   <title>AlwaysBot: a desktop buddy you talk to, not type at</title>
   <meta name="description" content="AlwaysBot is an open source desktop buddy for Linux. Say its name and it listens and answers out loud. Talk over it any time. Wake word, voice and brain can all run on your own machine.">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#16181f">
   <meta property="og:title" content="AlwaysBot">
   <meta property="og:description" content="A desktop buddy you talk to, not type at. Voice first, local if you want it, all of it.">
   <meta property="og:image" content="https://alwaysbot.org/images/hero.png">
   <meta property="og:url" content="https://alwaysbot.org/">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Theme before first paint: "light", "dark", or nothing for the system's. */
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
-    <div class="wrap top__row">
-      <a class="brand" href="/">
-        <img src="images/logo.svg" alt="" width="34" height="34">
-        <span>AlwaysBot</span>
-      </a>
-      <nav class="top__nav" aria-label="Main">
-        <a href="#features">Features</a>
-        <a href="#crew">Characters</a>
-        <a href="#start">Get it</a>
-        <a href="https://docs.alwaysbot.org/">Docs</a>
-        <a class="top__gh" href="https://github.com/jaschadub/AlwaysBot">GitHub</a>
-      </nav>
+  <header class="bar" id="top">
+    <a class="logo" href="/" aria-label="AlwaysBot home">
+      <img src="images/logo.svg" alt="" width="30" height="30">
+      <span>alwaysbot</span>
+    </a>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="#what">what</a>
+      <a href="#crew">crew</a>
+      <a href="#where">where it runs</a>
+      <a href="#install">install</a>
+      <a href="https://docs.alwaysbot.org/">docs&nbsp;↗</a>
+      <a href="https://github.com/jaschadub/AlwaysBot">github&nbsp;↗</a>
+    </nav>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-set-theme="system" aria-pressed="true" title="Follow the system">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="2"/><path d="M7 17h6M10 13.5V17"/></svg>
+        <span class="vh">System</span>
+      </button>
+      <button type="button" data-set-theme="light" aria-pressed="false" title="Light">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></svg>
+        <span class="vh">Light</span>
+      </button>
+      <button type="button" data-set-theme="dark" aria-pressed="false" title="Dark">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z"/></svg>
+        <span class="vh">Dark</span>
+      </button>
     </div>
   </header>
 
   <main id="main">
+
     <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <p class="tag">Open source · Linux · alpha</p>
-          <h1>A desktop buddy you <em>talk to</em>, not type at.</h1>
-          <p class="lead">Give it a name, say <q>hey Pixel</q>, and it looks up,
-            listens and answers out loud. Cut in mid-sentence and it stops and
-            listens, right through your laptop speakers. Every part of it, from
-            the wake word to the voice to the brain, can run on your own
-            machine.</p>
-          <div class="cta">
-            <a class="btn btn--main" href="https://github.com/jaschadub/AlwaysBot/releases">Download for Linux</a>
-            <a class="btn" href="https://docs.alwaysbot.org/">Read the docs</a>
-          </div>
-          <p class="small">Signed .deb, .rpm and AppImage. Apache 2.0.</p>
+      <div class="hero__copy">
+        <p class="kicker">open source · linux · 0.3 alpha</p>
+        <h1>A desk buddy you <span class="hl">talk&nbsp;to</span>, not type&nbsp;at.</h1>
+        <p class="lead">Give it a name. Say it out loud. It looks up, listens and
+          answers in a real voice, and if you cut in, it stops and listens.
+          The wake word, the ears, the voice and the brain can all run on your
+          own machine.</p>
+        <div class="actions">
+          <a class="btn btn--go" href="https://github.com/jaschadub/AlwaysBot/releases">Download for Linux</a>
+          <a class="btn" href="https://docs.alwaysbot.org/">Read the docs</a>
         </div>
+        <p class="fine">Signed .deb, .rpm and AppImage · Apache 2.0</p>
+      </div>
 
-        <div class="hero__bot" aria-hidden="true">
-          <div class="bubble">Hey! I'm Pixel. What's up?</div>
-          <div class="face">
-            <div class="eyes">
-              <span class="eye"></span><span class="eye"></span>
-            </div>
-            <span class="mouth"></span>
-          </div>
-          <div class="name"><b>Pixel</b> · listening</div>
+      <div class="hero__bot" aria-hidden="true">
+        <div class="screen">
+          <div class="screen__eyes"><i></i><i></i></div>
+          <div class="screen__mouth"></div>
         </div>
+        <div class="tag"><b>Pixel</b> · listening</div>
       </div>
+
+      <figure class="log" aria-label="A short conversation with the bot">
+        <figcaption>a tuesday morning</figcaption>
+        <ol>
+          <li><time>08:41</time><b class="you">you</b><span>hey Pixel</span></li>
+          <li><time>08:41</time><b class="bot">pixel</b><span class="act">looks up, listening</span></li>
+          <li><time>08:41</time><b class="you">you</b><span>what's it like out tomorrow?</span></li>
+          <li><time>08:41</time><b class="bot">pixel</b><span>Sunny, 11 to 17 °C, light wind from the north. Good day for a&nbsp;wa—</span></li>
+          <li><time>08:42</time><b class="you">you</b><span><em class="cut">cuts in</em> remind me to bring a jacket</span></li>
+          <li><time>08:42</time><b class="bot">pixel</b><span>Noted. Jacket. <span class="act">happy</span></span></li>
+        </ol>
+      </figure>
     </section>
 
-    <section class="steps" aria-label="How a conversation goes">
-      <div class="wrap steps__row">
-        <div class="step"><span class="dot dot--sun"></span><b>“Hey Pixel”</b><span>A wake word trained on your own voice.</span></div>
-        <div class="step"><span class="dot dot--cyan"></span><b>It listens</b><span>Speech recognition with whisper.cpp, on your machine.</span></div>
-        <div class="step"><span class="dot dot--pink"></span><b>It answers out loud</b><span>A natural voice from Kokoro, or Piper on modest hardware.</span></div>
-        <div class="step"><span class="dot dot--blue"></span><b>You cut in</b><span>It stops at your first word, and keeps listening after.</span></div>
-      </div>
+    <section class="what" id="what">
+      <header class="what__head">
+        <p class="kicker">what it does</p>
+        <h2>Everything a buddy should be, and nothing it shouldn't.</h2>
+      </header>
+      <ol class="spec">
+        <li>
+          <h3>Voice first</h3>
+          <p>A wake word trained on your own voice saying your bot's name,
+            speech recognition with whisper.cpp and a natural voice from Kokoro,
+            or Piper on modest hardware. It keeps listening for a moment after
+            each answer, so you don't repeat its name.</p>
+        </li>
+        <li>
+          <h3>Talk over it</h3>
+          <p>Start speaking while it talks and it stops at your first word.
+            Built-in echo cancelling takes its own voice out of what the
+            microphone hears, so this works on laptop speakers. No headset, no
+            push-to-talk.</p>
+        </li>
+        <li>
+          <h3>Your choice of brain</h3>
+          <p>A local model through Ollama, any OpenAI-compatible API, or a
+            coding agent you already use: Claude Code, Codex or Cursor.</p>
+        </li>
+        <li>
+          <h3>It asks before it acts</h3>
+          <p>Tools run inside <a href="https://symbiont.dev">Symbiont</a>, under
+            your own policy. Anything that changes something asks you first, by
+            button or out loud, and every call is audited.</p>
+        </li>
+        <li>
+          <h3>It remembers you</h3>
+          <p>In a local SQLite file, and it can read your Obsidian or other notes
+            folder. Ask it to forget something and every copy goes.</p>
+        </li>
+        <li>
+          <h3>It knows when to be quiet</h3>
+          <p>Do-not-disturb, quiet hours, a mute that really closes the
+            microphone, text-only chat and a personality of your choosing.</p>
+        </li>
+      </ol>
     </section>
 
-    <section id="features" class="section">
-      <div class="wrap">
-        <h2>Everything a buddy should be</h2>
-        <div class="cards">
-          <article class="card">
-            <h3><span class="dot dot--sun"></span>Voice first</h3>
-            <p>Hands-free from the start: wake word, listening, a spoken answer,
-              and a moment of listening after each reply so a conversation flows
-              without repeating its name.</p>
-          </article>
-          <article class="card">
-            <h3><span class="dot dot--pink"></span>Talk over it</h3>
-            <p>Built-in echo cancelling (WebRTC AEC3) takes its own voice out of
-              what the microphone hears, so interrupting works on speakers. No
-              headset, no push-to-talk.</p>
-          </article>
-          <article class="card">
-            <h3><span class="dot dot--cyan"></span>Local, all of it</h3>
-            <p>Wake word, ears, echo cancelling, memory and notes always run on
-              your computer. Add Kokoro or Piper and a model through Ollama and
-              nothing leaves it.</p>
-          </article>
-          <article class="card">
-            <h3><span class="dot dot--blue"></span>Your choice of brain</h3>
-            <p>A local model, any OpenAI-compatible API, or a coding agent you
-              already use: Claude Code, Codex or Cursor. Cloud is off until you
-              turn it on.</p>
-          </article>
-          <article class="card">
-            <h3><span class="dot dot--sun"></span>You decide what it may touch</h3>
-            <p>Tools run inside <a href="https://symbiont.dev">Symbiont</a>
-              under your Cedar policy. Anything that changes something asks you
-              first, by button or out loud, and every call is audited.</p>
-          </article>
-          <article class="card">
-            <h3><span class="dot dot--pink"></span>It remembers you</h3>
-            <p>In a local SQLite file, and it can read your Obsidian or other
-              notes folder. Ask it to forget something and every copy goes.</p>
-          </article>
-          <article class="card">
-            <h3><span class="dot dot--cyan"></span>It knows when to be quiet</h3>
-            <p>Do-not-disturb, quiet hours, a mute that really closes the
-              microphone, text-only chat, and a personality of your choosing.</p>
-          </article>
-          <article class="card">
-            <h3><span class="dot dot--blue"></span>A face with moods</h3>
-            <p>Happy, thinking, surprised, sleepy: it shows how it feels in a
-              small always-on-top window, or roams your screen as a desktop
-              pet.</p>
-          </article>
-        </div>
+    <section class="moods">
+      <div class="moods__text">
+        <p class="kicker">twelve moods</p>
+        <h2>It wears its feelings on its face.</h2>
+        <p>Happy when you say something nice, thinking while the brain works,
+          sleepy when you leave it alone, a little cross when you are rude.
+          In a small window that stays on top, or out on your desktop.</p>
       </div>
+      <img class="moods__img" src="images/face-moods.png" width="1440" height="420" loading="lazy"
+        alt="The bot's face in twelve moods: neutral, happy, excited, listening, thinking, surprised, confused, sad, angry, sleepy, do not disturb, and neutral in the light look">
     </section>
 
-    <section class="section section--band">
-      <div class="wrap">
-        <h2>A face that shows how it feels</h2>
-        <p class="sub">Twelve moods, drawn live, in the dark and the light look.</p>
-        <img class="shot" src="images/face-moods.png" width="1440" height="420" loading="lazy"
-          alt="The bot's face in twelve moods: neutral, happy, excited, listening, thinking, surprised, confused, sad, angry, sleepy, do not disturb, and neutral in the light look">
+    <section class="crew" id="crew">
+      <div class="crew__head">
+        <p class="kicker">the crew</p>
+        <h2>Three characters walk your windows.</h2>
+        <p>They climb, sit on title bars, nap, fall off, and dance when asked.
+          Pick one, or <a href="https://github.com/jaschadub/AlwaysBot/blob/main/characters/SKILL.md">make your own</a>:
+          a character is a small folder of data.</p>
       </div>
-    </section>
-
-    <section id="crew" class="section">
-      <div class="wrap">
-        <h2>Meet the crew</h2>
-        <p class="sub">The robot, Ferris the crab and a black kitten walk your
-          windows, climb, sit, nap and dance. Or
-          <a href="https://github.com/jaschadub/AlwaysBot/blob/main/characters/SKILL.md">make your own</a>.</p>
-        <img class="shot shot--gif" src="images/pet-dance.gif" width="720" height="170" loading="lazy"
+      <div class="stage">
+        <img src="images/pet-dance.gif" width="720" height="170" loading="lazy"
           alt="The robot, Ferris the crab and the black kitten doing their dance with music notes">
-        <img class="shot" src="images/pet-poses.png" width="1920" height="600" loading="lazy"
-          alt="The robot, Ferris and the kitten each standing, walking, falling, climbing, sitting, sleeping, being held and performing">
-        <div class="real">
-          <figure>
-            <img src="images/forget.png" width="621" height="640" loading="lazy"
-              alt="The robot pet standing on a terminal window with its chat open, agreeing to stop a line of flattery and noting that it forgot that fact">
-            <figcaption>On a real desktop, being told to tone down the flattery. It forgets on request.</figcaption>
-          </figure>
-          <figure>
-            <img src="images/ferris-time.png" width="286" height="226" loading="lazy"
-              alt="Ferris the crab on the edge of a terminal window, saying it is 9:50 AM">
-            <figcaption>Ferris telling the time.</figcaption>
-          </figure>
-        </div>
+      </div>
+      <dl class="cast">
+        <div><dt>The robot</dt><dd>The original. Antenna, blush, opinions.</dd></div>
+        <div><dt>Ferris</dt><dd>The Rust crab. Walks sideways, naturally.</dd></div>
+        <div><dt>The kitten</dt><dd>Black, pink collar, naps a lot.</dd></div>
+      </dl>
+      <img class="crew__poses" src="images/pet-poses.png" width="1920" height="600" loading="lazy"
+        alt="The robot, Ferris and the kitten each standing, walking, falling, climbing, sitting, sleeping, being held and performing">
+      <div class="desk">
+        <figure class="desk__a">
+          <img src="images/forget.png" width="621" height="640" loading="lazy"
+            alt="The robot pet standing on a terminal window with its chat open, agreeing to stop a line of flattery and noting that it forgot that fact">
+          <figcaption>On a real desktop: told to tone down the flattery, it forgets on request.</figcaption>
+        </figure>
+        <figure class="desk__b">
+          <img src="images/ferris-time.png" width="286" height="226" loading="lazy"
+            alt="Ferris the crab on the edge of a terminal window, saying it is 9:50 AM">
+          <figcaption>Ferris, perched on a terminal, telling the time.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section section--band">
-      <div class="wrap duo">
-        <div>
-          <h2>Chat when you'd rather type</h2>
-          <p>Open the chat with a click or a key. Slash commands like
-            <code>/clear</code>, <code>/private</code> and <code>/text</code>
-            are answered on your machine, before any brain sees them.</p>
-          <img class="shot" src="images/chat.png" width="720" height="600" loading="lazy"
+    <section class="where" id="where">
+      <div class="where__head">
+        <p class="kicker">where it runs</p>
+        <h2>Local if you want it. All of it.</h2>
+        <p>Nothing leaves your computer unless you pick a part that does, and
+          cloud parts are off until you turn them on.</p>
+      </div>
+      <div class="runs-wrap">
+      <table class="runs">
+        <thead><tr><th scope="col">Part</th><th scope="col">Runs on</th><th scope="col">Or, if you choose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wake word</th><td><span class="here">your machine</span></td><td class="dim">always local</td></tr>
+          <tr><th scope="row">Ears</th><td><span class="here">your machine</span> whisper.cpp</td><td class="dim">always local</td></tr>
+          <tr><th scope="row">Echo cancelling</th><td><span class="here">your machine</span></td><td class="dim">always local</td></tr>
+          <tr><th scope="row">Voice</th><td><span class="here">your machine</span> Kokoro or Piper</td><td>a speech server of your own</td></tr>
+          <tr><th scope="row">Brain</th><td><span class="here">your machine</span> Ollama</td><td>an API, Claude Code, Codex, Cursor</td></tr>
+          <tr><th scope="row">Memory and notes</th><td><span class="here">your machine</span></td><td class="dim">always local</td></tr>
+          <tr><th scope="row">Tools</th><td><span class="here">your machine</span> Symbiont</td><td>web APIs you allow, one by one</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="pair">
+        <figure>
+          <img src="images/chat.png" width="720" height="600" loading="lazy"
             alt="The face window with its chat open in the dark and light looks, answering a weather question and remembering that the user likes black coffee">
-        </div>
-        <div>
-          <h2>It asks before it acts</h2>
-          <p>With the <em>ask</em> preset, every tool call waits for your yes.
-            Lock it down completely, or open it up, one setting either way.</p>
-          <img class="shot" src="images/ask-first.png" width="720" height="600" loading="lazy"
+          <figcaption>Rather type? The chat is a click away, and <code>/private</code> keeps a conversation out of its memory.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/ask-first.png" width="720" height="600" loading="lazy"
             alt="The face window asking for permission before a tool runs, with Allow and Deny buttons">
-        </div>
+          <figcaption>With the <em>ask</em> preset, every tool call waits for your yes.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="start" class="section">
-      <div class="wrap">
-        <h2>Get it running</h2>
-        <p class="sub">On Ubuntu, with a local model from Ollama. On the first
-          start it finds the models on your computer and says hello.</p>
-<pre class="code"><code><span class="c"># the app, from the latest signed release</span>
-sudo apt install ./AlwaysBot_0.3.0-alpha_amd64.deb
+    <section class="install" id="install">
+      <div class="install__head">
+        <p class="kicker">install</p>
+        <h2>Up and talking in a few minutes.</h2>
+        <p>On Ubuntu, with a local model from Ollama. On first start it finds
+          the models on your computer and says hello.</p>
+        <p class="links"><a href="https://docs.alwaysbot.org/install/">Full install guide&nbsp;→</a>
+          <a href="https://docs.alwaysbot.org/local/">Running fully local&nbsp;→</a></p>
+      </div>
+      <div class="term">
+        <div class="term__bar"><i></i><i></i><i></i><span>terminal</span></div>
+<pre><code><span class="c"># the app, from the latest signed release</span>
+<span class="p">$</span> sudo apt install ./AlwaysBot_0.3.0-alpha_amd64.deb
 
 <span class="c"># its voice: a Kokoro speech server on this computer only</span>
-docker run -d --restart unless-stopped --name kokoro \
-  -p 127.0.0.1:8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest
+<span class="p">$</span> docker run -d --restart unless-stopped --name kokoro \
+    -p 127.0.0.1:8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest
 
 <span class="c"># its ears: a Whisper model for speech recognition</span>
-mkdir -p ~/.config/alwaysbot/models && cd ~/.config/alwaysbot/models
-curl -LO https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
+<span class="p">$</span> mkdir -p ~/.config/alwaysbot/models &amp;&amp; cd ~/.config/alwaysbot/models
+<span class="p">$</span> curl -LO https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
 
-alwaysbot mic-test      <span class="c"># see the mic level and what it heard</span>
-alwaysbot wake train    <span class="c"># say "hey Pixel" a few times</span>
-alwaysbot doctor        <span class="c"># checks everything, says what is missing</span></code></pre>
-        <div class="cta">
-          <a class="btn btn--main" href="https://docs.alwaysbot.org/install/">Full install guide</a>
-          <a class="btn" href="https://docs.alwaysbot.org/local/">Running fully local</a>
-        </div>
-        <p class="note"><b>Alpha, Linux only.</b> Text chat, the brains, memory,
-          do-not-disturb and the desktop face work today. Voice, talking over the
-          bot and pet mode are new and still being tried on real hardware,
-          especially on Wayland, so expect rough edges and please
-          <a href="https://github.com/jaschadub/AlwaysBot/issues">report them</a>.</p>
+<span class="p">$</span> alwaysbot mic-test      <span class="c"># the mic level and what it heard</span>
+<span class="p">$</span> alwaysbot wake train    <span class="c"># say "hey Pixel" a few times</span>
+<span class="p">$</span> alwaysbot doctor        <span class="c"># checks everything, says what is missing</span></code></pre>
       </div>
+      <p class="alpha"><b>Alpha, Linux only.</b> Text chat, the brains, memory,
+        do-not-disturb and the desktop face work today. Voice, talking over the
+        bot and pet mode are new and still being tried on real hardware,
+        especially on Wayland. Expect rough edges, and please
+        <a href="https://github.com/jaschadub/AlwaysBot/issues">report them</a>.</p>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap foot__row">
-      <div class="brand brand--small">
-        <img src="images/logo.svg" alt="" width="24" height="24">
-        <span>AlwaysBot</span>
-      </div>
-      <nav aria-label="Footer">
-        <a href="https://docs.alwaysbot.org/">Docs</a>
-        <a href="https://github.com/jaschadub/AlwaysBot">GitHub</a>
-        <a href="https://github.com/jaschadub/AlwaysBot/releases">Releases</a>
-        <a href="https://symbiont.dev">Symbiont</a>
-      </nav>
-      <p class="small">Open source under the Apache 2.0 license. No trackers,
-        no cookies.</p>
-    </div>
+    <a class="logo" href="/"><img src="images/logo.svg" alt="" width="22" height="22"><span>alwaysbot</span></a>
+    <nav aria-label="Footer">
+      <a href="https://docs.alwaysbot.org/">Docs</a>
+      <a href="https://github.com/jaschadub/AlwaysBot">GitHub</a>
+      <a href="https://github.com/jaschadub/AlwaysBot/releases">Releases</a>
+      <a href="https://symbiont.dev">Symbiont</a>
+    </nav>
+    <p>Open source under the Apache 2.0 license. No trackers, no cookies.</p>
   </footer>
+
+  <a class="totop" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg>
+  </a>
 </body>
 </html>
