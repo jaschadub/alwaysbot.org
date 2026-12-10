@@ -1,5 +1,5 @@
 /* alwaysbot.org
-   The bot's own colours on a desk: ink or paper with a dot grid, a big
+   The bot's own colors on a desk: ink or paper with a dot grid, a big
    friendly display face (Bricolage Grotesque) and a terminal one (JetBrains
    Mono) for everything the bot "says". Fonts are served from this site. */
 
@@ -23,7 +23,7 @@
   font-display: swap;
 }
 
-/* Colours. Dark is the default; light comes from the system or the chooser. */
+/* Colors. Dark is the default; light comes from the system or the chooser. */
 :root {
   --bg: #121318;
   --dots: #262833;
@@ -614,7 +614,7 @@ h1 {
   padding: 0 0 14px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  gap: 36px 16px;
 }
 .shelf li { display: flex; flex-direction: column; gap: 2px; }
 .shelf li:nth-child(odd) { transform: translateY(14px); }

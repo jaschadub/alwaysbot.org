@@ -1,4 +1,4 @@
-// alwaysbot.org: the colour theme chooser and the back-to-top button.
+// alwaysbot.org: the color theme chooser and the back-to-top button.
 // The choice stays in this browser (localStorage); nothing is sent anywhere.
 (function () {
   var root = document.documentElement;
