@@ -75,17 +75,17 @@
 
     <section class="hero">
       <div class="hero__copy">
-        <p class="kicker">open source · linux · 0.3 alpha</p>
+        <p class="kicker">open source · linux · beta</p>
         <h1>A desk buddy you <span class="hl">talk&nbsp;to</span>, not type&nbsp;at.</h1>
         <p class="lead">Give it a name. Say it out loud. It looks up, listens and
           answers in a real voice, and if you cut in, it stops and listens.
           The wake word, the ears, the voice and the brain can all run on your
           own machine.</p>
         <div class="actions">
-          <a class="btn btn--go" href="https://github.com/jaschadub/AlwaysBot/releases">Download for Linux</a>
+          <a class="btn btn--go" href="https://github.com/jaschadub/AlwaysBot/releases/latest">Download for Linux</a>
           <a class="btn" href="https://docs.alwaysbot.org/" target="_blank" rel="noopener">Read the docs</a>
         </div>
-        <p class="fine">Signed .deb, .rpm and AppImage · Apache 2.0</p>
+        <p class="fine">Signed .deb, .rpm and AppImage · <a href="https://docs.alwaysbot.org/install/#experimental-mac-test-build" target="_blank" rel="noopener">Mac test build</a> · Apache 2.0</p>
       </div>
 
       <div class="hero__bot" aria-hidden="true">
@@ -264,8 +264,8 @@
       </div>
       <div class="term">
         <div class="term__bar"><i></i><i></i><i></i><span>terminal</span></div>
-<pre><code><span class="c"># the app, from the latest signed release</span>
-<span class="p">$</span> sudo apt install ./AlwaysBot_0.3.0-alpha_amd64.deb
+<pre><code><span class="c"># the app, from the <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">latest signed release</a></span>
+<span class="p">$</span> sudo apt install ./AlwaysBot_*_amd64.deb
 
 <span class="c"># its voice: a Kokoro speech server on this computer only</span>
 <span class="p">$</span> docker run -d --restart unless-stopped --name kokoro \
@@ -279,10 +279,13 @@
 <span class="p">$</span> alwaysbot wake train    <span class="c"># say "hey Pixel" a few times</span>
 <span class="p">$</span> alwaysbot doctor        <span class="c"># checks everything, says what is missing</span></code></pre>
       </div>
-      <p class="alpha"><b>Alpha, Linux only.</b> Text chat, the brains, memory,
+      <p class="alpha"><b>Beta, Linux first.</b> Text chat, the brains, memory,
         do-not-disturb and the desktop face work today. Voice, talking over the
-        bot and pet mode are new and still being tried on real hardware,
-        especially on Wayland. Expect rough edges, and please
+        bot and pet mode are newer and still being tried on real hardware,
+        especially on Wayland. A Mac build for Apple silicon comes with each
+        release as an experimental test: it is not signed by Apple, and
+        <a href="https://docs.alwaysbot.org/install/#experimental-mac-test-build" target="_blank" rel="noopener">the install guide</a>
+        says how to open it. Expect rough edges, and please
         <a href="https://github.com/jaschadub/AlwaysBot/issues">report them</a>.</p>
     </section>
   </main>
@@ -292,7 +295,7 @@
     <nav aria-label="Footer">
       <a href="https://docs.alwaysbot.org/" target="_blank" rel="noopener">Docs</a>
       <a href="https://github.com/jaschadub/AlwaysBot">GitHub</a>
-      <a href="https://github.com/jaschadub/AlwaysBot/releases">Releases</a>
+      <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">Releases</a>
       <a href="https://characters.alwaysbot.org/" target="_blank" rel="noopener">Characters</a>
       <a href="https://symbiont.dev">Symbiont</a>
     </nav>

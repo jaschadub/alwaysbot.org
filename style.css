@@ -647,3 +647,6 @@ h1 {
   .shelf li:nth-child(odd) { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .shelf img { transition: none; } }
+
+.fine a, .term .c a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.fine a:hover, .term .c a:hover { color: var(--text); }
