@@ -1,4 +1,5 @@
-// alwaysbot.org: the color theme chooser and the back-to-top button.
+// alwaysbot.org: the color theme chooser, the download button and the
+// back-to-top button.
 // The choice stays in this browser (localStorage); nothing is sent anywhere.
 (function () {
   var root = document.documentElement;
@@ -31,6 +32,31 @@
     });
   });
   show();
+
+  // The download button names the visitor's system. Read in this browser
+  // only; nothing is sent. Without JavaScript, or on any other system, it
+  // stays "Download for Linux & Mac".
+  var dl = document.getElementById("download");
+  var note = document.getElementById("download-note");
+  if (dl && note) {
+    var ua = navigator.userAgent || "";
+    var platform = (navigator.userAgentData && navigator.userAgentData.platform) ||
+      navigator.platform || "";
+    var mobile = /Android|iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.maxTouchPoints > 1 && /Mac/i.test(platform));
+    var macDocs = "https://docs.alwaysbot.org/install/#experimental-mac-test-build";
+    if (!mobile && /Mac/i.test(platform)) {
+      dl.textContent = "Download for Mac";
+      note.innerHTML = 'Mac: .dmg for Apple silicon, experimental and not signed by Apple, ' +
+        '<a href="' + macDocs + '" target="_blank" rel="noopener">how to open it</a> · ' +
+        'Also for <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">Linux</a> · Apache 2.0';
+    } else if (!mobile && /Linux|X11/i.test(platform + " " + ua) && !/CrOS/i.test(ua)) {
+      dl.textContent = "Download for Linux";
+      note.innerHTML = 'Signed .deb, .rpm and AppImage · Also for Mac: ' +
+        '<a href="' + macDocs + '" target="_blank" rel="noopener">.dmg for Apple silicon, experimental</a> · ' +
+        'Apache 2.0';
+    }
+  }
 
   // Back to top: shown once the visitor is a screen or so down the page.
   var top = document.querySelector(".totop");

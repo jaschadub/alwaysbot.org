@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AlwaysBot: a desktop buddy you talk to, not type at</title>
-  <meta name="description" content="AlwaysBot is an open source desktop buddy for Linux. Say its name and it listens and answers out loud. Talk over it any time. Wake word, voice and brain can all run on your own machine.">
+  <meta name="description" content="AlwaysBot is an open source desktop buddy for Linux and Mac. Say its name and it listens and answers out loud. Talk over it any time. Wake word, voice and brain can all run on your own machine.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#121318" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="AlwaysBot">
   <meta property="og:url" content="https://alwaysbot.org/">
   <meta property="og:title" content="AlwaysBot: a desk buddy you talk to, not type at">
-  <meta property="og:description" content="An open source desktop buddy for Linux. Say its name and it answers out loud; cut in and it listens. Wake word, voice and brain can all run on your own machine.">
+  <meta property="og:description" content="An open source desktop buddy for Linux and Mac. Say its name and it answers out loud; cut in and it listens. Wake word, voice and brain can all run on your own machine.">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://alwaysbot.org/images/social.png">
   <meta property="og:image:type" content="image/png">
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="AlwaysBot: a desk buddy you talk to, not type at. The bot's glowing face, a note saying hey Pixel, and the robot, Ferris the crab and the black kitten.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AlwaysBot: a desk buddy you talk to, not type at">
-  <meta name="twitter:description" content="An open source desktop buddy for Linux. Say its name and it answers out loud; cut in and it listens. All of it can run on your own machine.">
+  <meta name="twitter:description" content="An open source desktop buddy for Linux and Mac. Say its name and it answers out loud; cut in and it listens. All of it can run on your own machine.">
   <meta name="twitter:image" content="https://alwaysbot.org/images/social.png">
   <meta name="twitter:image:alt" content="AlwaysBot: a desk buddy you talk to, not type at. The bot's glowing face and its three characters.">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
@@ -75,17 +75,17 @@
 
     <section class="hero">
       <div class="hero__copy">
-        <p class="kicker">open source · linux · beta</p>
+        <p class="kicker">open source · linux &amp; mac · beta</p>
         <h1>A desk buddy you <span class="hl">talk&nbsp;to</span>, not type&nbsp;at.</h1>
         <p class="lead">Give it a name. Say it out loud. It looks up, listens and
           answers in a real voice, and if you cut in, it stops and listens.
           The wake word, the ears, the voice and the brain can all run on your
           own machine.</p>
         <div class="actions">
-          <a class="btn btn--go" href="https://github.com/jaschadub/AlwaysBot/releases/latest">Download for Linux</a>
+          <a class="btn btn--go" id="download" href="https://github.com/jaschadub/AlwaysBot/releases/latest">Download for Linux &amp; Mac</a>
           <a class="btn" href="https://docs.alwaysbot.org/" target="_blank" rel="noopener">Read the docs</a>
         </div>
-        <p class="fine">Signed .deb, .rpm and AppImage · <a href="https://docs.alwaysbot.org/install/#experimental-mac-test-build" target="_blank" rel="noopener">Mac test build</a> · Apache 2.0</p>
+        <p class="fine" id="download-note">Linux: signed .deb, .rpm and AppImage · Mac: <a href="https://docs.alwaysbot.org/install/#experimental-mac-test-build" target="_blank" rel="noopener">.dmg for Apple silicon, experimental</a> · Apache 2.0</p>
       </div>
 
       <div class="hero__bot" aria-hidden="true">
@@ -302,11 +302,11 @@
 <span class="p">$</span> alwaysbot wake train    <span class="c"># say "hey" and its name a few times</span>
 <span class="p">$</span> alwaysbot doctor        <span class="c"># checks everything, says what is missing</span></code></pre>
       </div>
-      <p class="alpha"><b>Beta, Linux first.</b> Text chat, the brains, memory,
+      <p class="alpha"><b>Beta, for Linux and Mac.</b> Text chat, the brains, memory,
         do-not-disturb, the desktop face and pet mode work today. Voice and
         talking over the bot are newer and still being tried on more hardware,
-        especially on Wayland. A Mac build for Apple silicon comes with each
-        release as an experimental test: it is not signed by Apple, and
+        especially on Wayland. The Mac app, for Apple silicon, is newer still
+        and experimental: it is not signed by Apple, and
         <a href="https://docs.alwaysbot.org/install/#experimental-mac-test-build" target="_blank" rel="noopener">the install guide</a>
         says how to open it. Expect rough edges, and please
         <a href="https://github.com/jaschadub/AlwaysBot/issues">report them</a>.</p>
