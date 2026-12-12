@@ -287,7 +287,11 @@
       </div>
       <div class="term">
         <div class="term__bar"><i></i><i></i><i></i><span>terminal</span></div>
-<pre><code><span class="c"># the app, from the <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">latest signed release</a></span>
+<pre><code><span class="c"># the app: the <a href="/install.sh">install script</a> checks the signed release; read it, then run it</span>
+<span class="p">$</span> curl -fsSLO https://alwaysbot.org/install.sh &amp;&amp; less install.sh
+<span class="p">$</span> bash install.sh
+
+<span class="c"># or by hand, from the <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">latest signed release</a></span>
 <span class="p">$</span> sudo apt install ./AlwaysBot_*_amd64.deb
 
 <span class="c"># its voice: a Kokoro speech server on this computer only</span>
