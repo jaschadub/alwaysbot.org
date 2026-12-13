@@ -11,6 +11,10 @@ Open Font License, served from this site). No build step, no third-party
 requests, no trackers. GitHub Pages serves it from
 the root of `main`; `CNAME` holds the custom domain.
 
+`install.sh` is the installer served at alwaysbot.org/install.sh. It is a
+copy of `install.sh` in the AlwaysBot repository, which is where it is
+changed; copy it over again after every change there.
+
 Preview it locally:
 
 ```sh
