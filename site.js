@@ -35,7 +35,7 @@
 
   // The download button names the visitor's system. Read in this browser
   // only; nothing is sent. Without JavaScript, or on any other system, it
-  // stays "Download for Linux & Mac".
+  // stays "Download for Linux, Mac & Windows".
   var dl = document.getElementById("download");
   var note = document.getElementById("download-note");
   if (dl && note) {
@@ -44,16 +44,23 @@
       navigator.platform || "";
     var mobile = /Android|iPhone|iPad|iPod/i.test(ua) ||
       (navigator.maxTouchPoints > 1 && /Mac/i.test(platform));
+    var winDocs = "https://docs.alwaysbot.org/install/#windows";
     var macDocs = "https://docs.alwaysbot.org/install/#experimental-mac-test-build";
     if (!mobile && /Mac/i.test(platform)) {
       dl.textContent = "Download for Mac";
       note.innerHTML = 'Mac: .dmg for Apple silicon, experimental and not signed by Apple, ' +
         '<a href="' + macDocs + '" target="_blank" rel="noopener">how to open it</a> · ' +
-        'Also for <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">Linux</a> · Apache 2.0';
+        'Also for <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">Linux and Windows</a> · Apache 2.0';
+    } else if (!mobile && /Win/i.test(platform)) {
+      dl.textContent = "Download for Windows";
+      note.innerHTML = 'Windows 11, 64-bit Intel or AMD: get the -setup.exe. Not signed with a Windows certificate yet, ' +
+        '<a href="' + winDocs + '" target="_blank" rel="noopener">how to open it</a> · ' +
+        'Also for <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">Linux and Mac</a> · Apache 2.0';
     } else if (!mobile && /Linux|X11/i.test(platform + " " + ua) && !/CrOS/i.test(ua)) {
       dl.textContent = "Download for Linux";
       note.innerHTML = 'Signed .deb, .rpm and AppImage · Also for Mac: ' +
         '<a href="' + macDocs + '" target="_blank" rel="noopener">.dmg for Apple silicon, experimental</a> · ' +
+        '<a href="' + winDocs + '" target="_blank" rel="noopener">Windows 11</a> · ' +
         'Apache 2.0';
     }
   }
