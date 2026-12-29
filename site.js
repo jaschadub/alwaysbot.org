@@ -45,10 +45,10 @@
     var mobile = /Android|iPhone|iPad|iPod/i.test(ua) ||
       (navigator.maxTouchPoints > 1 && /Mac/i.test(platform));
     var winDocs = "https://docs.alwaysbot.org/install/#windows";
-    var macDocs = "https://docs.alwaysbot.org/install/#experimental-mac-test-build";
+    var macDocs = "https://docs.alwaysbot.org/install/#mac";
     if (!mobile && /Mac/i.test(platform)) {
       dl.textContent = "Download for Mac";
-      note.innerHTML = 'Mac: .dmg for Apple silicon, experimental and not signed by Apple, ' +
+      note.innerHTML = 'Mac: .dmg for Apple silicon, not signed by Apple yet, ' +
         '<a href="' + macDocs + '" target="_blank" rel="noopener">how to open it</a> · ' +
         'Also for <a href="https://github.com/jaschadub/AlwaysBot/releases/latest">Linux and Windows</a> · Apache 2.0';
     } else if (!mobile && /Win/i.test(platform)) {
@@ -59,7 +59,7 @@
     } else if (!mobile && /Linux|X11/i.test(platform + " " + ua) && !/CrOS/i.test(ua)) {
       dl.textContent = "Download for Linux";
       note.innerHTML = 'Signed .deb, .rpm and AppImage · Also for Mac: ' +
-        '<a href="' + macDocs + '" target="_blank" rel="noopener">.dmg for Apple silicon, experimental</a> · ' +
+        '<a href="' + macDocs + '" target="_blank" rel="noopener">.dmg for Apple silicon</a> · ' +
         '<a href="' + winDocs + '" target="_blank" rel="noopener">Windows 11</a> · ' +
         'Apache 2.0';
     }
